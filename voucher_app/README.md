@@ -72,7 +72,10 @@ This app can connect to a shared cloud database so multiple agents see the same 
 ### Deploy the backend on Render
 1. In Render, create a **New Blueprint** and point it to this repo.
 2. Render will use `render.yaml` and create a service named **voucher-backend**.
-3. Set the environment variable `VOUCHER_API_KEY` to a strong secret.
+3. Set the environment variables:
+   - `VOUCHER_API_KEY` = strong secret
+   - `DATABASE_URL` = your Supabase Postgres connection string
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
 4. Wait for the service to deploy.
 
 ### Connect the app to the backend
@@ -82,6 +85,12 @@ This app can connect to a shared cloud database so multiple agents see the same 
    - **API Key** = the same value as `VOUCHER_API_KEY`
 3. Click **Save Settings** and **Test Connection**.
 4. Click **Refresh Hotels**.
+
+### Create the free cloud accounts
+1. **Supabase** (database):
+   - Create a new project and copy the **Postgres connection string**.
+2. **Cloudinary** (image storage):
+   - Create a free account and copy **Cloud Name**, **API Key**, **API Secret**.
 
 ## Notes
 - The PDF layout is clean and printable, similar in content to the provided sample.

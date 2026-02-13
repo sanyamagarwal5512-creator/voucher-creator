@@ -8,10 +8,12 @@ services:
     envVars:
       - key: VOUCHER_API_KEY
         sync: false
-      - key: VOUCHER_DATA_DIR
-        value: /var/data
-    disk:
-      name: voucher-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
     rootDir: voucher_server

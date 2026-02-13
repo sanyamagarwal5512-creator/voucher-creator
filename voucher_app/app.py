@@ -1045,67 +1045,67 @@ class VoucherApp:
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Connection failed: {exc}")
 
-    def _list_hotels(self):
+    def _backend_list_hotels(self):
         if self.api_client.enabled:
             return self.api_client.list_hotels()
         return list_hotels_local()
 
-    def _get_hotel(self, hotel_id):
+    def _backend_get_hotel(self, hotel_id):
         if self.api_client.enabled:
             return self.api_client.get_hotel(hotel_id)
         return get_hotel_local(hotel_id)
 
-    def _create_hotel(self, data):
+    def _backend_create_hotel(self, data):
         if self.api_client.enabled:
             return self.api_client.create_hotel(data)
         create_hotel_local(data)
         return {}
 
-    def _update_hotel(self, hotel_id, data):
+    def _backend_update_hotel(self, hotel_id, data):
         if self.api_client.enabled:
             return self.api_client.update_hotel(hotel_id, data)
         update_hotel_local(hotel_id, data)
         return {}
 
-    def _delete_hotel(self, hotel_id):
+    def _backend_delete_hotel(self, hotel_id):
         if self.api_client.enabled:
             return self.api_client.delete_hotel(hotel_id)
         delete_hotel_local(hotel_id)
         return {}
 
-    def _list_room_plans(self, hotel_id):
+    def _backend_list_room_plans(self, hotel_id):
         if self.api_client.enabled:
             return self.api_client.list_room_plans(hotel_id)
         return list_room_plans_local(hotel_id)
 
-    def _get_room_types(self, hotel_id):
+    def _backend_get_room_types(self, hotel_id):
         if self.api_client.enabled:
             return self.api_client.room_types(hotel_id)
         return get_room_types_local(hotel_id)
 
-    def _get_meal_plans(self, hotel_id, room_type):
+    def _backend_get_meal_plans(self, hotel_id, room_type):
         if self.api_client.enabled:
             return self.api_client.meal_plans(hotel_id, room_type)
         return get_meal_plans_local(hotel_id, room_type)
 
-    def _get_room_plan_details(self, hotel_id, room_type, meal_plan):
+    def _backend_get_room_plan_details(self, hotel_id, room_type, meal_plan):
         if self.api_client.enabled:
             return self.api_client.lookup_room_plan(hotel_id, room_type, meal_plan)
         return get_room_plan_details_local(hotel_id, room_type, meal_plan)
 
-    def _create_room_plan(self, hotel_id, data):
+    def _backend_create_room_plan(self, hotel_id, data):
         if self.api_client.enabled:
             return self.api_client.create_room_plan(hotel_id, data)
         create_room_plan_local(hotel_id, data)
         return {}
 
-    def _update_room_plan(self, plan_id, data):
+    def _backend_update_room_plan(self, plan_id, data):
         if self.api_client.enabled:
             return self.api_client.update_room_plan(plan_id, data)
         update_room_plan_local(plan_id, data)
         return {}
 
-    def _delete_room_plan(self, plan_id):
+    def _backend_delete_room_plan(self, plan_id):
         if self.api_client.enabled:
             return self.api_client.delete_room_plan(plan_id)
         delete_room_plan_local(plan_id)
@@ -1113,7 +1113,7 @@ class VoucherApp:
 
     def _refresh_hotel_dropdowns(self):
         try:
-            hotels = self._list_hotels()
+            hotels = self._backend_list_hotels()
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to load hotels: {exc}")
             hotels = []
@@ -1128,7 +1128,7 @@ class VoucherApp:
         if not hotel_id:
             return
         try:
-            hotel = self._get_hotel(hotel_id)
+            hotel = self._backend_get_hotel(hotel_id)
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to load hotel: {exc}")
             return
@@ -1148,7 +1148,7 @@ class VoucherApp:
         self.voucher_vars["hotel_image_path"].set(image_path)
 
         try:
-            room_types = self._get_room_types(hotel_id)
+            room_types = self._backend_get_room_types(hotel_id)
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to load room types: {exc}")
             room_types = []
@@ -1166,7 +1166,7 @@ class VoucherApp:
         if not room_type:
             return
         try:
-            meal_plans = self._get_meal_plans(hotel_id, room_type)
+            meal_plans = self._backend_get_meal_plans(hotel_id, room_type)
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to load meal plans: {exc}")
             meal_plans = []
@@ -1185,7 +1185,7 @@ class VoucherApp:
         if not room_type or not meal_plan:
             return
         try:
-            plan = self._get_room_plan_details(hotel_id, room_type, meal_plan)
+            plan = self._backend_get_room_plan_details(hotel_id, room_type, meal_plan)
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to load room plan: {exc}")
             plan = None
@@ -1199,7 +1199,7 @@ class VoucherApp:
         if not hotel_id:
             return
         try:
-            hotel = self._get_hotel(hotel_id)
+            hotel = self._backend_get_hotel(hotel_id)
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to load hotel: {exc}")
             return
@@ -1254,10 +1254,10 @@ class VoucherApp:
                 if not image_path and not self.api_client.enabled:
                     existing = get_hotel_local(hotel_id)
                     data["image_path"] = existing["image_path"] if existing else ""
-                self._update_hotel(hotel_id, data)
+                self._backend_update_hotel(hotel_id, data)
                 messagebox.showinfo(APP_TITLE, "Hotel updated.")
             else:
-                self._create_hotel(data)
+                self._backend_create_hotel(data)
                 messagebox.showinfo(APP_TITLE, "Hotel added.")
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to save hotel: {exc}")
@@ -1272,7 +1272,7 @@ class VoucherApp:
         if not messagebox.askyesno(APP_TITLE, "Delete this hotel and all room plans?"):
             return
         try:
-            self._delete_hotel(hotel_id)
+            self._backend_delete_hotel(hotel_id)
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to delete hotel: {exc}")
             return
@@ -1281,7 +1281,7 @@ class VoucherApp:
 
     def _load_room_plans(self, hotel_id):
         try:
-            self.room_plan_rows = self._list_room_plans(hotel_id)
+            self.room_plan_rows = self._backend_list_room_plans(hotel_id)
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to load room plans: {exc}")
             self.room_plan_rows = []
@@ -1321,9 +1321,9 @@ class VoucherApp:
         }
         try:
             if self.selected_room_plan_id:
-                self._update_room_plan(self.selected_room_plan_id, data)
+                self._backend_update_room_plan(self.selected_room_plan_id, data)
             else:
-                self._create_room_plan(hotel_id, data)
+                self._backend_create_room_plan(hotel_id, data)
             self._load_room_plans(hotel_id)
             messagebox.showinfo(APP_TITLE, "Room plan saved.")
         except Exception as exc:
@@ -1337,7 +1337,7 @@ class VoucherApp:
         if not messagebox.askyesno(APP_TITLE, "Delete this room plan?"):
             return
         try:
-            self._delete_room_plan(self.selected_room_plan_id)
+            self._backend_delete_room_plan(self.selected_room_plan_id)
         except Exception as exc:
             messagebox.showerror(APP_TITLE, f"Failed to delete room plan: {exc}")
             return
