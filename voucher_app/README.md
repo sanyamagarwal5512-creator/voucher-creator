@@ -10,6 +10,10 @@ A simple cross-platform desktop app (Windows + macOS) to generate hotel booking 
 - Edit cancellation policies, meal plans, room types, and guest details.
 - Choose to generate with price (total only) or without any price.
 - Add booking source, agent name/contact/email, extra guest names, and special requests.
+- Booking ID is auto-generated (4 letters + 4 numbers) if left blank.
+- Manage hotels, room types, meal plans, and policies in the built-in **Hotel Admin** tab.
+- Select a hotel from a dropdown and auto-fill details during voucher creation.
+- Store hotel images and Google Maps links.
 
 ## Run locally (macOS / Windows)
 1. Create a virtual environment
@@ -62,6 +66,25 @@ Output: `dist\VoucherCreator.exe`
    - **VoucherCreator-windows** → `VoucherCreator.exe`
    - **VoucherCreator-mac** → `VoucherCreator.app`
 
+## Cloud Backend (Render)
+This app can connect to a shared cloud database so multiple agents see the same hotels.
+
+### Deploy the backend on Render
+1. In Render, create a **New Blueprint** and point it to this repo.
+2. Render will use `render.yaml` and create a service named **voucher-backend**.
+3. Set the environment variable `VOUCHER_API_KEY` to a strong secret.
+4. Wait for the service to deploy.
+
+### Connect the app to the backend
+1. Open the app → **Hotel Admin** tab → **Backend Settings**.
+2. Set:
+   - **API Base URL** = your Render service URL (e.g. `https://your-service.onrender.com`)
+   - **API Key** = the same value as `VOUCHER_API_KEY`
+3. Click **Save Settings** and **Test Connection**.
+4. Click **Refresh Hotels**.
+
 ## Notes
 - The PDF layout is clean and printable, similar in content to the provided sample.
 - You can customize labels/sections in `app.py`.
+- Local database: `voucher_app/data/voucher_app.db`
+- Hotel images are stored in: `voucher_app/data/hotel_images/`

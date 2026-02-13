@@ -14,3 +14,10 @@ voucher_app/*.spec
 
 # Generated PDFs
 voucher_app/*.pdf
+
+# Local database and images
+voucher_app/data/
+voucher_server/data/
+
+# macOS
+.DS_Store

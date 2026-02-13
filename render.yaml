@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: voucher-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r voucher_server/requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: VOUCHER_API_KEY
+        sync: false
+      - key: VOUCHER_DATA_DIR
+        value: /var/data
+    disk:
+      name: voucher-data
+      mountPath: /var/data
+      sizeGB: 1
+    rootDir: voucher_server
