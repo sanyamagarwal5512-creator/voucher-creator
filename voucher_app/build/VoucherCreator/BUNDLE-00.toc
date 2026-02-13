@@ -1,3 +1,0 @@
-([('VoucherCreator',
-   '/Users/sanyam5512/Documents/New project/voucher_app/dist/VoucherCreator',
-   'EXECUTABLE')],)
