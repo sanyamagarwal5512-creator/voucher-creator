@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.env
+.venv/
+venv/
+
+# PyInstaller artifacts
+voucher_app/build/
+voucher_app/dist/
+voucher_app/*.spec
+
+# Generated PDFs
+voucher_app/*.pdf
